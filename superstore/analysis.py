@@ -136,6 +136,9 @@ simple_pivot = pd.pivot_table(
 
 )
 print(simple_pivot)
+with pd.ExcelWriter("Sales_report.xlsx") as writer:
+    simple_pivot.to_excel(writer, sheet_name="sales_by_region_and_segment")
+    pivot_sales.to_excel(writer, sheet_name="sales_by_region_and_category")
 
 print("Перебор значений в цикле: \n")
 for idx, row in data.head(5).iterrows():
@@ -160,3 +163,10 @@ df_sorted = data.sort_values(by=["Region", "Sales"], ascending=[True,False])
 print(df_sorted[["Region","Sales", "Profit"]].head(100))
 
 data.to_csv("CleanedData.csv", index=False)
+
+data['city lower'] = data["City"].str.lower()
+print(data[["City", "city lower"]].head())
+print("\n")
+
+data["Ship Type"] = data["Ship Mode"].str.split().str[0]
+print(data[["Ship Mode", "Ship Type"]].head())
